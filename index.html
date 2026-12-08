@@ -16,9 +16,28 @@
     <link rel="stylesheet" href="Style/site.css">
     <link rel="manifest" href="manifest.json">
     <style>
-        .game-card-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
-        .game-card-open { display: inline-block; color: var(--primary-yellow); font-weight: 600; letter-spacing: 0.5px; }
-        .game-card-link:hover .game-card-open { color: var(--primary-orange); }
+        /* Game cards: icon + title, description, store and Learn more buttons, legal links; one card per game */
+        .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 360px)); gap: 22px;
+            justify-content: center; max-width: 1150px; margin: 0 auto; }
+        .app-card { display: flex; flex-direction: column; gap: 18px; padding: 26px; border-radius: 22px; margin: 0; }
+        .app-top { display: flex; align-items: center; gap: 16px; }
+        .app-icon { width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+        .app-title { font-family: 'Oswald', sans-serif; font-size: 18pt; font-weight: 600; line-height: 1.15; color: var(--text-light); }
+        .app-tagline { margin-top: 4px; font-size: 11pt; font-weight: 600; color: var(--primary-yellow); }
+        .app-desc { font-size: 12pt; color: var(--text-muted); line-height: 1.55; flex-grow: 1; }
+        .app-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .app-btn { padding: 10px 20px; border-radius: 30px; border: 2px solid var(--primary-orange); color: var(--primary-yellow);
+            font-weight: 600; text-decoration: none; transition: all 0.3s ease; }
+        .app-btn:hover { background: rgba(234, 97, 19, 0.15); transform: translateY(-2px); }
+        .app-btn.solid { background: linear-gradient(135deg, var(--primary-orange), #c24600); border-color: transparent; color: #fff;
+            box-shadow: 0 6px 18px rgba(234, 97, 19, 0.4); }
+        .app-btn.solid:hover { filter: brightness(1.1); }
+        .app-legal { padding-top: 14px; border-top: 1px solid var(--glass-border); font-size: 10pt; color: var(--text-muted); }
+        .app-legal a { color: var(--text-muted); }
+        .app-legal a:hover { color: var(--primary-yellow); }
+        .app-more { align-items: center; justify-content: center; text-align: center; min-height: 280px;
+            border: 2px dashed rgba(255, 255, 255, 0.15); background: transparent; color: var(--text-muted); }
+        .app-more-icon { width: 56px; height: 56px; border-radius: 14px; opacity: 0.85; }
     </style>
 </head>
 
@@ -61,27 +80,32 @@
                     <div class="line"></div>
                 </div>
             </div>
-            <div class="games-grid">
-                <a href="BusSimulatorKerala/index.html" class="game-card game-card-link glass-panel interactive-glass reveal" style="transition-delay: 300ms;">
-
-                    <svg class="border-glow-svg">
-                        <rect class="border-glow-rect" x="0" y="0" width="100%" height="100%" rx="20" ry="20"
-                            pathLength="100"></rect>
-                    </svg>
-
-                    <div class="game-card-inner">
-                        <div class="game-icon-wrapper">
-                            <img src="Images/BSK Icon.png" alt="Bus Simulator Kerala Icon" class="game-app-icon">
-                        </div>
-                        <div class="game-info">
-                            <h3 class="game-title">Bus Simulator Kerala</h3>
-                            <p class="game-description">Experience the most realistic and authentic bus simulation.
-                                Drive across highly detailed routes natively crafted for your mobile device with
-                                cutting-edge graphics and physics.</p>
-                            <span class="game-card-open">Play Store, tutorials and tools &rarr;</span>
+            <div class="app-grid">
+                <article class="app-card glass-panel reveal" style="transition-delay: 300ms;">
+                    <div class="app-top">
+                        <img src="Images/BSK Icon.png" alt="Bus Simulator Kerala icon" class="app-icon">
+                        <div>
+                            <h3 class="app-title">Bus Simulator Kerala</h3>
+                            <p class="app-tagline">Drive the buses and roads of Kerala</p>
                         </div>
                     </div>
-                </a>
+                    <p class="app-desc">Experience the most realistic and authentic bus simulation. Drive across highly
+                        detailed routes natively crafted for your mobile device with cutting-edge graphics and physics.</p>
+                    <div class="app-actions">
+                        <a class="app-btn solid" href="https://play.google.com/store/apps/details?id=com.GamerChunkZ.BusSimulatorKerala"
+                            target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+                        <a class="app-btn" href="BusSimulatorKerala/index.html">Learn more</a>
+                    </div>
+                    <div class="app-legal">
+                        <a href="Policy/policy.html">Privacy Policy</a> &middot;
+                        <a href="Policy/Terms and conditions.html">Terms and Conditions</a> &middot;
+                        <a href="wiki.html">Help</a>
+                    </div>
+                </article>
+                <div class="app-card app-more reveal" style="transition-delay: 400ms;">
+                    <img src="Images/Studio Icon.png" alt="" class="app-more-icon">
+                    <p>More games are on the way.</p>
+                </div>
             </div>
         </section>
         <section id="about" class="about-section">
