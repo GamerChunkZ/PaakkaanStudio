@@ -32,6 +32,8 @@
         .app-btn.solid { background: linear-gradient(135deg, var(--primary-orange), #c24600); border-color: transparent; color: #fff;
             box-shadow: 0 6px 18px rgba(234, 97, 19, 0.4); }
         .app-btn.solid:hover { filter: brightness(1.1); }
+        .app-btn.off { border-style: dashed; border-color: rgba(251, 185, 49, 0.6); cursor: default; }
+        .app-btn.off:hover { background: none; transform: none; }
         .app-legal { padding-top: 14px; border-top: 1px solid var(--glass-border); font-size: 10pt; color: var(--text-muted); }
         .app-legal a { color: var(--text-muted); }
         .app-legal a:hover { color: var(--primary-yellow); }
@@ -102,7 +104,27 @@
                         <a href="wiki.html">Help</a>
                     </div>
                 </article>
-                <div class="app-card app-more reveal" style="transition-delay: 400ms;">
+                <article class="app-card glass-panel reveal" style="transition-delay: 400ms;">
+                    <div class="app-top">
+                        <img src="FleetBoss/Icons/app-icon-192.png" alt="Fleet Boss icon" class="app-icon">
+                        <div>
+                            <h3 class="app-title">Fleet Boss</h3>
+                            <p class="app-tagline">Idle Taxi &amp; Bus</p>
+                        </div>
+                    </div>
+                    <p class="app-desc">An idle taxi &amp; bus tycoon where you run a city's transport company. Tap fares,
+                        hire dispatchers, grow your fleet and earn while you're away.</p>
+                    <div class="app-actions">
+                        <span class="app-btn off">Coming soon on Google Play</span>
+                        <a class="app-btn" href="FleetBoss/index.html">Learn more</a>
+                    </div>
+                    <div class="app-legal">
+                        <a href="FleetBoss/privacy-policy.html">Privacy Policy</a> &middot;
+                        <a href="FleetBoss/terms.html">Terms of Use</a> &middot;
+                        <a href="FleetBoss/delete-data.html">Delete data</a>
+                    </div>
+                </article>
+                <div class="app-card app-more reveal" style="transition-delay: 500ms;">
                     <img src="Images/Studio Icon.png" alt="" class="app-more-icon">
                     <p>More games are on the way.</p>
                 </div>
