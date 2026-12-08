@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skin Encryptor | Paakkaan Studio</title>
+    <meta name="theme-color" content="#EA6113">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Style/site.css">
+    <style>
+        .page-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+        .tool-panel {
+            padding: 50px 45px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            animation: formReveal 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        @keyframes formReveal {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .tool-heading {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28pt;
+            color: var(--primary-yellow);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .tool-desc {
+            font-size: 11.5pt;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .glass-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-family: 'Outfit', sans-serif;
+            font-size: 11.5pt;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 15px rgba(234, 97, 19, 0.3);
+            transform: translateY(-2px);
+        }
+        .glass-input::placeholder {
+            color: rgba(176, 176, 192, 0.6);
+        }
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 12.5pt;
+            border-radius: 14px; 
+            margin-top: 10px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 18px;
+            background: rgba(43, 222, 115, 0.15);
+            border: 1px dashed #2bde73;
+            border-radius: 12px;
+            color: #2bde73;
+            word-break: break-all;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12pt;
+            letter-spacing: 0.5px;
+            animation: fadeIn 0.4s ease;
+        }
+        .result-box:empty {
+            display: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .file-pick {
+            display: block;
+            padding: 22px 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .file-pick:hover {
+            border-color: var(--primary-orange);
+            color: var(--text-light);
+        }
+        .file-pick input {
+            display: none;
+        }
+        .result-box.error {
+            background: rgba(255, 90, 90, 0.12);
+            border-color: #ff7a70;
+            color: #ff7a70;
+        }
+        .tool-note {
+            margin-top: 25px;
+            font-size: 10pt;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-scene">
+        <div class="ambient-glow glow-primary"></div>
+        <div class="ambient-glow glow-secondary"></div>
+    </div>
+    <nav class="glass-navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <img src="../Images/Studio Icon.png" alt="Paakkaan Logo" class="nav-logo">
+                <span class="nav-title">PAAKKAAN STUDIO</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../BusSimulatorKerala/index.html" class="nav-link">Bus Simulator Kerala</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="page-wrapper">
+            <div class="tool-panel glass-panel">
+                <h1 class="tool-heading">Skin Encryptor</h1>
+                <p class="tool-desc">
+                    Turn your <strong>PNG skin</strong> into a <strong>.bskskin</strong> file. Players import it in
+                    Bus Simulator Kerala (Garage &rsaquo; Import skin), but nobody can turn it back into a picture to edit.
+                </p>
+                <div class="form-group">
+                    <label class="file-pick">
+                        <input type="file" id="skin" accept="image/png,.png" onchange="showPicked()">
+                        <span id="picked">Choose a PNG skin</span>
+                    </label>
+                </div>
+                <button id="encrypt" onclick="handleEncrypt()" class="btn-primary generate-btn">Encrypt Skin</button>
+                <div id="result" class="result-box"></div>
+                <p class="tool-note">
+                    Your PNG never leaves your device: it is encrypted here, in the browser. The skin's name in the game
+                    is the file name, so name the PNG the way players should see it. Keep your PNG; you can't get it
+                    back from the .bskskin.
+                </p>
+            </div>
+        </div>
+    </main>
+    <script src="skinEncryptor.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+// PNG skin -> .bskskin for Bus Simulator Kerala, all in the browser: the PNG never leaves the device.
+// The key server hands out a new file ID and its keys; the game later asks it for the same keys.
+// File, all integers little-endian:
+//   4 "BSKE" | 4 version 1 | 16 file ID | 16 AES IV | n PNG, AES-256-CBC (PKCS7) | 32 HMAC-SHA256 of all before it
+const keyServer = "https://skinkeys.paakkaanstudio.com";
+const maxBytes = 32 * 1024 * 1024;
+const maxSide = 8192;
+
+function showPicked() {
+    const file = document.getElementById('skin').files[0];
+    document.getElementById('picked').innerText = file ? file.name : "Choose a PNG skin";
+    show("");
+}
+
+function show(text, error) {
+    const result = document.getElementById('result');
+    result.innerText = text;
+    result.classList.toggle('error', !!error);
+}
+
+async function handleEncrypt() {
+    const file = document.getElementById('skin').files[0];
+    if (!file) {
+        show("Choose a PNG skin first.", true);
+        return;
+    }
+    const button = document.getElementById('encrypt');
+    button.disabled = true;
+    try {
+        const png = new Uint8Array(await file.arrayBuffer());
+        const problem = await checkPng(png, file);
+        if (problem) {
+            show(problem, true);
+            return;
+        }
+
+        show("Encrypting...");
+        let keys;
+        try {
+            const response = await fetch(keyServer + "/new", { method: "POST" });
+            if (response.status === 429)
+                throw new Error("Too many skins at once. Wait a minute and try again.");
+            if (!response.ok)
+                throw new Error("The key server said no (" + response.status + "). Try again later.");
+            keys = await response.json();
+        } catch (error) {
+            show(error instanceof TypeError ? "Can't reach the key server. Check your internet and try again." : error.message, true);
+            return;
+        }
+
+        const encrypted = await encryptSkin(png, keys);
+        const name = file.name.replace(/\.png$/i, "") + ".bskskin";
+        download(encrypted, name);
+        show(name + " is ready (" + (encrypted.length / 1024).toFixed(0) + " KB) and downloading.");
+    } catch (error) {
+        console.error(error);
+        show("Something went wrong: " + error.message, true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+// null if the game can use it, else the reason
+async function checkPng(png, file) {
+    const signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+    if (png.length < 8 || signature.some((b, i) => png[i] !== b))
+        return "That file isn't a PNG. Choose a .png skin.";
+    if (png.length > maxBytes)
+        return "That PNG is over 32 MB. Make it smaller and try again.";
+    try {
+        const image = await createImageBitmap(file);
+        const big = image.width > maxSide || image.height > maxSide;
+        image.close();
+        if (big)
+            return "That PNG is larger than " + maxSide + " pixels on a side. Make it smaller and try again.";
+    } catch {
+        return "That PNG can't be read. Save it again and try once more.";
+    }
+    return null;
+}
+
+async function encryptSkin(png, keys) {
+    const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const fileId = bytes(keys.fileId);
+    const aesKey = await crypto.subtle.importKey("raw", bytes(keys.aes), "AES-CBC", false, ["encrypt"]);
+    const macKey = await crypto.subtle.importKey("raw", bytes(keys.hmac), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+
+    const iv = crypto.getRandomValues(new Uint8Array(16));
+    const body = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv }, aesKey, png));
+
+    const file = new Uint8Array(40 + body.length + 32);
+    file.set(new TextEncoder().encode("BSKE"), 0);
+    new DataView(file.buffer).setUint32(4, 1, true);
+    file.set(fileId, 8);
+    file.set(iv, 24);
+    file.set(body, 40);
+    const mac = new Uint8Array(await crypto.subtle.sign("HMAC", macKey, file.subarray(0, 40 + body.length)));
+    file.set(mac, 40 + body.length);
+    return file;
+}
+
+function download(data, name) {
+    const url = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

@@ -15,6 +15,11 @@
         rel="stylesheet">
     <link rel="stylesheet" href="Style/site.css">
     <link rel="manifest" href="manifest.json">
+    <style>
+        .game-card-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+        .game-card-open { display: inline-block; color: var(--primary-yellow); font-weight: 600; letter-spacing: 0.5px; }
+        .game-card-link:hover .game-card-open { color: var(--primary-orange); }
+    </style>
 </head>
 
 <body>
@@ -32,7 +37,6 @@
                 <a href="#games" class="nav-link">Our Games</a>
                 <a href="#about" class="nav-link">About Us</a>
                 <a href="#footer" class="nav-link">Contact</a>
-                <a href="KeyGenerator/keyGenerator.html" class="nav-link nav-action-btn">Key Generator</a>
             </div>
         </div>
     </nav>
@@ -58,7 +62,7 @@
                 </div>
             </div>
             <div class="games-grid">
-                <article class="game-card glass-panel interactive-glass reveal" style="transition-delay: 300ms;">
+                <a href="BusSimulatorKerala/index.html" class="game-card game-card-link glass-panel interactive-glass reveal" style="transition-delay: 300ms;">
 
                     <svg class="border-glow-svg">
                         <rect class="border-glow-rect" x="0" y="0" width="100%" height="100%" rx="20" ry="20"
@@ -74,62 +78,10 @@
                             <p class="game-description">Experience the most realistic and authentic bus simulation.
                                 Drive across highly detailed routes natively crafted for your mobile device with
                                 cutting-edge graphics and physics.</p>
-                            <div class="download-actions">
-                                <a href="https://play.google.com/store/apps/details?id=com.GamerChunkZ.BusSimulatorKerala"
-                                    target="_blank" rel="noopener noreferrer" class="store-btn">
-                                    <img src="Images/google-play-badge.svg" alt="Get it on Google Play"
-                                        class="store-badge">
-                                </a>
-                                <a href="https://apps.apple.com/app/bussimulatorkerala/id6743446455" target="_blank"
-                                    rel="noopener noreferrer" class="store-btn">
-                                    <img src="Images/app-store-badge.svg" alt="Download on the App Store"
-                                        class="store-badge">
-                                </a>
-                            </div>
+                            <span class="game-card-open">Play Store, tutorials and tools &rarr;</span>
                         </div>
                     </div>
-
-                    <div class="bsk-hub-container">
-                        <div class="bsk-hub-divider"></div>
-
-                        <div class="bsk-hub-grid">
-                            <!-- Mods and Skins (Companion App) -->
-                            <a href="https://play.google.com/store/apps/details?id=com.DudeMods.bskcompanion"
-                                target="_blank" rel="noopener noreferrer" class="hub-card right-arrow-card">
-                                <div class="hub-icon-wrapper">
-                                    <img src="Images/BSK Companion Icon.png" alt="BSK Companion App Logo" class="hub-app-icon">
-                                </div>
-                                <div class="hub-card-content">
-                                    <h4 class="hub-card-title">Need Mods and skins?</h4>
-                                    <p class="hub-card-desc">Download BSK Companion App on Play Store</p>
-                                </div>
-                                <div class="hub-arrow-col">
-                                    <svg viewBox="0 0 24 24" class="arrow-svg">
-                                        <path fill="currentColor"
-                                            d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
-                                    </svg>
-                                </div>
-                            </a>
-
-                            <!-- Tutorials & Wiki Card -->
-                            <a href="wiki.html" class="hub-card right-arrow-card">
-                                <div class="hub-icon-wrapper">
-                                    <img src="Images/BSK Wiki Icon.png" alt="BSK Wiki & Tutorials Logo" class="hub-app-icon">
-                                </div>
-                                <div class="hub-card-content">
-                                    <h4 class="hub-card-title">Tutorials (BSK Wiki)</h4>
-                                    <p class="hub-card-desc">Click here.</p>
-                                </div>
-                                <div class="hub-arrow-col">
-                                    <svg viewBox="0 0 24 24" class="arrow-svg">
-                                        <path fill="currentColor"
-                                            d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
-                                    </svg>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </article>
+                </a>
             </div>
         </section>
         <section id="about" class="about-section">
@@ -162,7 +114,6 @@
                     <h4 class="footer-col-title">Legal & Tools</h4>
                     <a class="footer-link" href="Policy/policy.html">Privacy Policy</a>
                     <a class="footer-link" href="Policy/Terms and conditions.html">Terms and Conditions</a>
-                    <a class="footer-link keyg-btn" href="KeyGenerator/keyGenerator.html">Key Generator</a>
                 </div>
             </div>
         </div>

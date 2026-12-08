@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bus Simulator Kerala | Paakkaan Studio</title>
+    <meta name="description"
+        content="Bus Simulator Kerala: the bus simulation of Kerala's roads. Get the game, read the tutorials, and use the modding and skin tools.">
+    <meta name="theme-color" content="#EA6113">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bus Simulator Kerala">
+    <meta property="og:description" content="Get the game, read the tutorials, and use the modding and skin tools.">
+    <meta property="og:url" content="https://paakkaanstudio.in/BusSimulatorKerala/">
+    <link rel="icon" type="image/png" href="../Images/BSK Icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../Style/site.css">
+    <style>
+        .bsk-hero { min-height: auto; margin-bottom: 30px; }
+        .bsk-hero .hero-card { padding: 50px 40px; max-width: 950px; }
+        .bsk-icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); margin-bottom: 20px; }
+        .bsk-hero .hero-hd { font-size: 46pt; margin-bottom: 15px; }
+        .bsk-hero .hero-subhd { margin-bottom: 30px; }
+        .bsk-hero .store-btn { display: inline-block; }
+        .bsk-section { padding: 40px 0; }
+        .bsk-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+        .bsk-links .hub-card { margin: 0; }
+        .tool-icon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            color: var(--primary-yellow); }
+        .tool-icon svg { width: 34px; height: 34px; }
+        @media (max-width: 768px) {
+            .bsk-hero .hero-card { padding: 35px 20px; }
+            .bsk-hero .hero-hd { font-size: 28pt; }
+            .bsk-icon { width: 96px; height: 96px; border-radius: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-scene">
+        <div class="ambient-glow glow-primary"></div>
+        <div class="ambient-glow glow-secondary"></div>
+    </div>
+    <nav class="glass-navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">
+                <img src="../Images/Studio Icon.png" alt="Paakkaan Studio logo" class="nav-logo">
+                <span class="nav-title">PAAKKAAN STUDIO</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="#help" class="nav-link">Help</a>
+                <a href="#tools" class="nav-link">Tools</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <section class="hero-section bsk-hero">
+            <div class="hero-card glass-panel reveal" style="transition-delay: 100ms;">
+                <img src="../Images/BSK Icon.png" alt="Bus Simulator Kerala app icon" class="bsk-icon">
+                <h1 class="hero-hd">Bus Simulator<br><span class="gradient-text">Kerala</span></h1>
+                <p class="hero-subhd">Experience the most realistic and authentic bus simulation. Drive across highly
+                    detailed routes natively crafted for your mobile device with cutting-edge graphics and physics.</p>
+                <a href="https://play.google.com/store/apps/details?id=com.GamerChunkZ.BusSimulatorKerala"
+                    target="_blank" rel="noopener noreferrer" class="store-btn">
+                    <img src="../Images/google-play-badge.svg" alt="Get it on Google Play" class="store-badge">
+                </a>
+            </div>
+        </section>
+
+        <section id="help" class="bsk-section">
+            <div class="section-title-wrapper reveal">
+                <div class="section-lines"><div class="line"></div></div>
+                <h2 class="section-heading">Help</h2>
+                <div class="section-lines"><div class="line"></div></div>
+            </div>
+            <div class="bsk-links reveal">
+                <a href="../wiki.html" class="hub-card right-arrow-card glass-panel">
+                    <div class="hub-icon-wrapper">
+                        <img src="../Images/BSK Wiki Icon.png" alt="BSK Wiki & Tutorials Logo" class="hub-app-icon">
+                    </div>
+                    <div class="hub-card-content">
+                        <h4 class="hub-card-title">Tutorials (BSK Wiki)</h4>
+                        <p class="hub-card-desc">How to add skins, mods, horns, music and more.</p>
+                    </div>
+                    <div class="hub-arrow-col">
+                        <svg viewBox="0 0 24 24" class="arrow-svg"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg>
+                    </div>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.DudeMods.bskcompanion" target="_blank"
+                    rel="noopener noreferrer" class="hub-card right-arrow-card glass-panel">
+                    <div class="hub-icon-wrapper">
+                        <img src="../Images/BSK Companion Icon.png" alt="BSK Companion App Logo" class="hub-app-icon">
+                    </div>
+                    <div class="hub-card-content">
+                        <h4 class="hub-card-title">Need Mods and skins?</h4>
+                        <p class="hub-card-desc">Download BSK Companion App on Play Store</p>
+                    </div>
+                    <div class="hub-arrow-col">
+                        <svg viewBox="0 0 24 24" class="arrow-svg"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="tools" class="bsk-section">
+            <div class="section-title-wrapper reveal">
+                <div class="section-lines"><div class="line"></div></div>
+                <h2 class="section-heading">Tools</h2>
+                <div class="section-lines"><div class="line"></div></div>
+            </div>
+            <div class="bsk-links reveal">
+                <a href="../KeyGenerator/keyGenerator.html" class="hub-card right-arrow-card glass-panel">
+                    <div class="hub-icon-wrapper">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm5.65-4A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65z" /></svg>
+                        </div>
+                    </div>
+                    <div class="hub-card-content">
+                        <h4 class="hub-card-title">Key Generator</h4>
+                        <p class="hub-card-desc">For mod makers: make a player's key.txt.</p>
+                    </div>
+                    <div class="hub-arrow-col">
+                        <svg viewBox="0 0 24 24" class="arrow-svg"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg>
+                    </div>
+                </a>
+                <a href="../SkinEncryptor/skinEncryptor.html" class="hub-card right-arrow-card glass-panel">
+                    <div class="hub-icon-wrapper">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 4 4v6c0 5.25 3.4 10.15 8 11.4 4.6-1.25 8-6.15 8-11.4V4l-8-3zm0 6a2.5 2.5 0 0 1 1 4.79V15h-2v-3.21A2.5 2.5 0 0 1 12 7z" /></svg>
+                        </div>
+                    </div>
+                    <div class="hub-card-content">
+                        <h4 class="hub-card-title">Skin Encryptor</h4>
+                        <p class="hub-card-desc">For skin makers: turn a PNG into a .bskskin nobody can edit.</p>
+                    </div>
+                    <div class="hub-arrow-col">
+                        <svg viewBox="0 0 24 24" class="arrow-svg"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" /></svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer id="footer" class="modern-footer glass-panel">
+        <div class="footer-container">
+            <div class="footer-brand-box">
+                <img src="../Images/Studio Icon.png" alt="Studio Logo" class="footer-logo">
+                <p class="footer-mission">Creating immersive gaming experiences natively crafted for you.</p>
+            </div>
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Social</h4>
+                    <a class="footer-link" href="https://www.youtube.com/c/gamerchunkz" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    <a class="footer-link" href="https://discord.gg/tm2t5EvYQ3" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <a class="footer-link" href="https://www.instagram.com/paakkaan_studio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Contact Us</h4>
+                    <span class="footer-text email-text">paakkaanstudio@gmail.com</span>
+                </div>
+                <div class="footer-col full-span">
+                    <h4 class="footer-col-title">Bus Simulator Kerala</h4>
+                    <a class="footer-link" href="../Policy/policy.html">Privacy Policy</a>
+                    <a class="footer-link" href="../Policy/Terms and conditions.html">Terms and Conditions</a>
+                    <a class="footer-link" href="../KeyGenerator/keyGenerator.html">Key Generator</a>
+                    <a class="footer-link" href="../SkinEncryptor/skinEncryptor.html">Skin Encryptor</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 Paakkaan Studio. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { root: null, rootMargin: '0px 0px -50px 0px', threshold: 0.15 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
