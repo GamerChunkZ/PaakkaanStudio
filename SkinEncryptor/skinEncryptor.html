@@ -148,8 +148,9 @@
             <div class="tool-panel glass-panel">
                 <h1 class="tool-heading">Skin Encryptor</h1>
                 <p class="tool-desc">
-                    Turn your <strong>PNG skin</strong> into a <strong>.bskskin</strong> file. Players import it in
-                    Bus Simulator Kerala (Garage &rsaquo; Import skin), but nobody can turn it back into a picture to edit.
+                    Turn your <strong>PNG skin</strong> into an encrypted <strong>.bskskin.png</strong> file. Players import
+                    it in Bus Simulator Kerala (Garage &rsaquo; Import skin). Everywhere else it shows only a small, marked
+                    preview, and nobody can get your real skin out of it to edit.
                 </p>
                 <div class="form-group">
                     <label class="file-pick">
@@ -160,9 +161,14 @@
                 <button id="encrypt" onclick="handleEncrypt()" class="btn-primary generate-btn">Encrypt Skin</button>
                 <div id="result" class="result-box"></div>
                 <p class="tool-note">
+                    <strong>Share it as a file, document or download link, never as a photo.</strong> Apps like WhatsApp
+                    and Telegram save photos again, which removes the skin and leaves only the preview. Editing or
+                    cropping it does the same.
+                </p>
+                <p class="tool-note">
                     Your PNG never leaves your device: it is encrypted here, in the browser. The skin's name in the game
                     is the file name, so name the PNG the way players should see it. Keep your PNG; you can't get it
-                    back from the .bskskin.
+                    back from the .bskskin.png.
                 </p>
             </div>
         </div>
