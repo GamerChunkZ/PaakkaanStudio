@@ -1,7 +1,9 @@
-// PNG skin -> .bskskin.png for Bus Simulator Kerala, all in the browser: the PNG never leaves the device.
+// PNG skin -> .bskskin or .bskskin.png for Bus Simulator Kerala, all in the browser: the PNG never leaves the device.
 // The key server hands out a new file ID and its keys; the game later asks it for the same keys.
-// File: a small marked preview PNG, which galleries show, then right after its last byte the encrypted skin. The game
-// finds the skin there, so nothing may come between the two or after them.
+// .bskskin: only the encrypted skin. Every game version with creator skins reads it.
+// .bskskin.png (game 3.7.22 and later; older ones import the preview as the skin): a small marked preview PNG, which
+// galleries show, then right after its last byte the encrypted skin. The game finds the skin there, so nothing may come
+// between the two or after them.
 // Encrypted skin, all integers little-endian:
 //   4 "BSKE" | 4 version 1 | 16 file ID | 16 AES IV | n PNG, AES-256-CBC (PKCS7) | 32 HMAC-SHA256 of all before it
 const keyServer = "https://skinkeys.paakkaanstudio.com";
@@ -21,14 +23,14 @@ function show(text, error) {
     result.classList.toggle('error', !!error);
 }
 
-async function handleEncrypt() {
+async function handleEncrypt(withPreview) {
     const file = document.getElementById('skin').files[0];
     if (!file) {
         show("Choose a PNG skin first.", true);
         return;
     }
-    const button = document.getElementById('encrypt');
-    button.disabled = true;
+    const buttons = document.querySelectorAll('.encrypt');
+    buttons.forEach(button => button.disabled = true);
     try {
         const png = new Uint8Array(await file.arrayBuffer());
         const problem = await checkPng(png, file);
@@ -51,15 +53,18 @@ async function handleEncrypt() {
             return;
         }
 
-        const result = new Blob([await makePreview(file), await encryptSkin(png, keys)], { type: "image/png" });
-        const name = file.name.replace(/\.png$/i, "") + ".bskskin.png";
+        const skin = await encryptSkin(png, keys);
+        const result = withPreview
+            ? new Blob([await makePreview(file), skin], { type: "image/png" })
+            : new Blob([skin], { type: "application/octet-stream" });
+        const name = file.name.replace(/\.png$/i, "") + (withPreview ? ".bskskin.png" : ".bskskin");
         download(result, name);
         show(name + " is ready (" + (result.size / 1024).toFixed(0) + " KB) and downloading.");
     } catch (error) {
         console.error(error);
         show("Something went wrong: " + error.message, true);
     } finally {
-        button.disabled = false;
+        buttons.forEach(button => button.disabled = false);
     }
 }
 

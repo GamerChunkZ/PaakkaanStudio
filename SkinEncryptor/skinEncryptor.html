@@ -75,7 +75,24 @@
             border-radius: 14px; 
             margin-top: 10px;
             cursor: pointer;
+            text-transform: none;
             font-family: 'Outfit', sans-serif;
+        }
+        .generate-btn small {
+            display: block;
+            margin-top: 3px;
+            font-size: 9.5pt;
+            font-weight: 400;
+            opacity: 0.85;
+        }
+        .generate-btn.outline {
+            background: transparent;
+            border: 2px solid var(--primary-orange);
+            box-shadow: none;
+            color: var(--primary-yellow);
+        }
+        .generate-btn.outline:hover {
+            background: rgba(234, 97, 19, 0.15);
         }
         .result-box {
             margin-top: 25px;
@@ -148,9 +165,8 @@
             <div class="tool-panel glass-panel">
                 <h1 class="tool-heading">Skin Encryptor</h1>
                 <p class="tool-desc">
-                    Turn your <strong>PNG skin</strong> into an encrypted <strong>.bskskin.png</strong> file. Players import
-                    it in Bus Simulator Kerala (Garage &rsaquo; Import skin). Everywhere else it shows only a small, marked
-                    preview, and nobody can get your real skin out of it to edit.
+                    Turn your <strong>PNG skin</strong> into an encrypted skin file. Players import it in Bus Simulator
+                    Kerala (Garage &rsaquo; Import skin), but nobody can get your real skin out of it to edit.
                 </p>
                 <div class="form-group">
                     <label class="file-pick">
@@ -158,17 +174,24 @@
                         <span id="picked">Choose a PNG skin</span>
                     </label>
                 </div>
-                <button id="encrypt" onclick="handleEncrypt()" class="btn-primary generate-btn">Encrypt Skin</button>
+                <button onclick="handleEncrypt(false)" class="btn-primary generate-btn encrypt">.bskskin
+                    <small>Works in the current game version</small></button>
+                <button onclick="handleEncrypt(true)" class="btn-primary generate-btn encrypt outline">.bskskin.png
+                    <small>For 3.7.22 and later</small></button>
                 <div id="result" class="result-box"></div>
                 <p class="tool-note">
-                    <strong>Share it as a file, document or download link, never as a photo.</strong> Apps like WhatsApp
-                    and Telegram save photos again, which removes the skin and leaves only the preview. Editing or
-                    cropping it does the same.
+                    <strong>.bskskin.png</strong> shows a small, marked preview of the skin in galleries and chats. Game
+                    versions before 3.7.22 can't read it: they import the small preview as the skin.
+                </p>
+                <p class="tool-note">
+                    <strong>Share skins as a file, document or download link, never as a photo.</strong> Apps like WhatsApp
+                    and Telegram save photos again, which removes the skin from a .bskskin.png and leaves only the
+                    preview. Editing or cropping it does the same.
                 </p>
                 <p class="tool-note">
                     Your PNG never leaves your device: it is encrypted here, in the browser. The skin's name in the game
                     is the file name, so name the PNG the way players should see it. Keep your PNG; you can't get it
-                    back from the .bskskin.png.
+                    back from the encrypted file.
                 </p>
             </div>
         </div>
