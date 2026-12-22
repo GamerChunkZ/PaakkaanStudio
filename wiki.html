@@ -589,6 +589,26 @@
 
 
 
+        /* Show full list page first until a tutorial is selected */
+        .wiki-layout-container:not(.article-active) {
+            justify-content: center;
+        }
+
+        .wiki-layout-container:not(.article-active) .wiki-sidebar-nav {
+            width: 100%;
+            max-width: 720px;
+            position: static;
+            max-height: none;
+        }
+
+        .wiki-layout-container:not(.article-active) .wiki-menu-list {
+            max-height: none;
+        }
+
+        .wiki-layout-container:not(.article-active) .wiki-content-main {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             .wiki-layout-container {
                 flex-direction: column;
@@ -661,7 +681,8 @@
         <!-- Sidebar Navigation (Left Column) -->
         <aside class="wiki-sidebar-nav glass-panel">
             <h2 class="sidebar-nav-title" style="display: flex; align-items: center; gap: 10px;">
-                <img src="Images/BSK Wiki Icon.png" alt="BSK Wiki Icon" style="width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.4);">
+                <img src="Images/BSK Wiki Icon.png" alt="BSK Wiki Icon"
+                    style="width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.4);">
                 <span>BSK Tutorials</span>
             </h2>
             <div class="sidebar-search">
@@ -675,15 +696,16 @@
             </div>
 
             <ul class="wiki-menu-list" id="wiki-links-list">
-                <li id="li-add-skin" class="active-link"><a onclick="loadArticle('add-skin')" class="wiki-menu-link">How
-                        to add skin</a></li>
-                <li id="li-add-mod"><a onclick="loadArticle('add-mod')" class="wiki-menu-link">How to add mod</a></li>
-                <li id="li-add-horn"><a onclick="loadArticle('add-horn')" class="wiki-menu-link">How to add horn</a>
+                <li id="li-add-skin"><a onclick="loadArticle('add-skin')" class="wiki-menu-link">How
+                        to add a skin</a></li>
+                <li id="li-add-mod"><a onclick="loadArticle('add-mod')" class="wiki-menu-link">How to add a mod</a></li>
+                <li id="li-add-horn"><a onclick="loadArticle('add-horn')" class="wiki-menu-link">How to add a horn</a>
                 </li>
-                <li id="li-add-music"><a onclick="loadArticle('add-music')" class="wiki-menu-link">How to add music</a>
+                <li id="li-add-music"><a onclick="loadArticle('add-music')" class="wiki-menu-link">How to add
+                        music</a>
                 </li>
                 <li id="li-add-insd-nameboard"><a onclick="loadArticle('add-insd-nameboard')" class="wiki-menu-link">How
-                        to add insd nameboard</a></li>
+                        to add INSD nameboard</a></li>
                 <li id="li-fix-no-key-file"><a onclick="loadArticle('fix-no-key-file')" class="wiki-menu-link">How to
                         fix no key file found issue</a></li>
                 <li id="li-fix-wrong-key-file"><a onclick="loadArticle('fix-wrong-key-file')" class="wiki-menu-link">How
@@ -718,171 +740,292 @@
                 title: "How to Add a Skin",
                 category: "tutorials",
                 content: `
-                    <p>Follow these simple steps to add a custom skin to your bus or traffic vehicle.</p>
+                    <h3 style="margin-top: 0;">How to Add a Skin – Method 1</h3>
+                    <p><strong>Player Vehicles Only</strong></p>
+                    <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-bottom: 25px;"><strong>Important:</strong> This method is exclusively for player vehicles. It cannot be used to add skins to traffic vehicles.</p>
                     <ol>
                         <li>
-                            <strong>Open the Customization Menu</strong>
-                            <p>Launch the game and go to Customization.</p>
-                            <img src="Images/skin_step1.jpg" alt="Open the Customization Menu">
+                            <strong>Open the Garage</strong>
+                            <p>Launch the game and go to the <strong>Garage</strong>.</p>
+                            <img loading="lazy" src="Images/wiki_garage.jpg" alt="Open the Garage">
+                        </li>
+                        <li>
+                            <strong>Select Your Vehicle</strong>
+                            <p>Choose the player vehicle you want to add the skin to. You need to own or rent it: the <strong>Buy</strong> button for a skin only shows on a vehicle you have.</p>
+                        </li>
+                        <li>
+                            <strong>Import the Skin</strong>
+                            <ul>
+                                <li>Click <strong>Import Skin</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m1_step3_import.jpg" alt="Click Import Skin">
+                            <ul>
+                                <li>Select the skin file you want to import (<strong>PNG</strong> or <code>.bskskin</code>; from game version 3.7.22 also <code>.bskskin.png</code>).</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m1_step3_select.jpg" alt="Select the skin file to import">
+                        </li>
+                        <li>
+                            <strong>Purchase and Apply</strong>
+                            <ul>
+                                <li>Click the <strong>Buy (500)</strong> button.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m1_step4_buy.jpg" alt="Click the Buy (500) button">
+                            <ul>
+                                <li>Choose either option:
+                                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                                        <li>Pay <strong>500 in-game cash</strong>.</li>
+                                        <li>Watch an <strong>advertisement</strong> to apply the skin for free.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m1_step4_purchase.jpg" alt="Choose Buy 500 or Watch an ad">
+                        </li>
+                    </ol>
+                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom skin is now successfully imported and applied to your player vehicle. Enjoy your new look!</p>
+
+                    <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.12); margin: 40px 0;">
+
+                    <h3>How to Add a Skin – Method 2</h3>
+                    <p><strong>Player &amp; Traffic Vehicles</strong></p>
+                    <p>Follow these steps to import and apply custom skins through the Customize menu.</p>
+                    <ol>
+                        <li>
+                            <strong>Open the Customize Menu</strong>
+                            <ul>
+                                <li>Launch the game and go to <strong>Customize</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/wiki_customize.jpg" alt="Open Customize from the main menu">
+                            <ul>
+                                <li>Select <strong>Skin Manager</strong> from the menu.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step1_skin_manager.jpg" alt="Select Skin Manager in Customize">
                         </li>
                         <li>
                             <strong>Select the Category</strong>
-                            <p>To add a skin to your own bus, select <strong>Player</strong>.</p>
-                            <img src="Images/skin_step2_player.jpg" alt="Select Player for bus skin">
-                            <p>To add a skin to traffic vehicles, select <strong>Traffic</strong>.</p>
-                            <img src="Images/skin_step2_traffic.jpg" alt="Select Traffic for traffic skin">
+                            <ul>
+                                <li>Select <strong>Player</strong> to add a skin to your own vehicle.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step2_player.jpg" alt="Select Player category">
+                            <ul>
+                                <li>Select <strong>Traffic</strong> to add skins to traffic vehicles.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step2_traffic.jpg" alt="Select Traffic category">
                         </li>
                         <li>
                             <strong>Choose the Vehicle</strong>
-                            <p>Select the bus or traffic vehicle you want to apply the skin to.</p>
-                            <img src="Images/skin_step3_player.jpg" alt="Choose Player bus vehicle">
-                            <img src="Images/skin_step3_traffic.jpg" alt="Choose Traffic vehicle">
+                            <p>Select the vehicle you want to add the skin to.</p>
                         </li>
                         <li>
-                            <strong>Add the Skin</strong>
-                            <p>Click the <strong>Add Skin</strong> button.<br/>
-                            Only <strong>PNG</strong> files are supported.</p>
-                            <img src="Images/skin_step4_add.jpg" alt="Click Add Skin button">
-                            <p>Select your skin file.</p>
-                            <img src="Images/skin_step4_select.jpg" alt="Select your skin file from file picker">
-                            <p>Once the upload is complete, close the Customization menu.</p>
-                        </li>
-                        <li>
-                            <strong>Apply the Skin</strong>
-                            <p>Traffic vehicle skins are loaded automatically.<br/>
-                            Go to the Garage for player vehicle.</p>
-                            <img src="Images/skin_step5_garage.jpg" alt="Go to the Garage">
-                            <p>Select the newly added livery and click <strong>Buy</strong> to apply it.</p>
-                            <img src="Images/skin_step5_buy.jpg" alt="Select livery and click Buy to apply">
-                        </li>
-                        <li>
-                            <strong>Complete the Purchase</strong>
-                            <p>You can apply the skin using either of the following options:</p>
+                            <strong>Import the Skin</strong>
                             <ul>
-                                <li>Pay in-game cash, or</li>
-                                <li>Watch an advertisement to apply it for free.</li>
+                                <li>Click <strong>Add Skin</strong>.</li>
                             </ul>
-                            <img src="Images/skin_step6_purchase.jpg" alt="Skin Purchase Confirmation dialog">
+                            <img loading="lazy" src="Images/skin_m2_step3_add.jpg" alt="Select vehicle and click Add Skin">
+                            <ul>
+                                <li>Select the skin file you want to import (<strong>PNG</strong> or <code>.bskskin</code>; from game version 3.7.22 also <code>.bskskin.png</code>).</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step4_select.jpg" alt="Select the skin file to import">
+                            <ul>
+                                <li>Wait for the import to complete, then close the Customize menu.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Apply the Skin (Player Vehicles Only)</strong>
+                            <ul>
+                                <li>Go to the <strong>Garage</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step5_garage.jpg" alt="Go to the Garage">
+                            <ul>
+                                <li>Select the newly imported skin.</li>
+                                <li>Click <strong>Buy (500)</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step5_buy.jpg" alt="Select newly imported skin and click Buy (500)">
+                            <ul>
+                                <li>Choose either option:
+                                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                                        <li>Pay <strong>500 in-game cash</strong>.</li>
+                                        <li>Watch an <strong>advertisement</strong> to apply it for free.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <img loading="lazy" src="Images/skin_m2_step5_purchase.jpg" alt="Choose Buy 500 or Watch an ad">
+                        </li>
+                        <li>
+                            <strong>Traffic Vehicles</strong>
+                            <ul>
+                                <li>No additional steps are required.</li>
+                                <li>Once imported under the <strong>Traffic</strong> category, the skin will automatically appear on the corresponding traffic vehicle in-game.</li>
+                            </ul>
                         </li>
                     </ol>
-                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom skin has now been successfully added and applied to your vehicle.</p>
+                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom skin has been successfully imported and applied!</p>
+                    <div style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 20px;">
+                        <strong>Important:</strong>
+                        <ul style="margin-top: 6px; margin-bottom: 0; padding-left: 20px;">
+                            <li>Method 2 supports both Player and Traffic vehicles.</li>
+                            <li>The purchase process applies only to Player vehicles.</li>
+                            <li>Traffic skins appear automatically in-game after importing.</li>
+                        </ul>
+                    </div>
                 `
             },
             "add-mod": {
                 title: "How to Add a Mod",
                 category: "tutorials",
                 content: `
-                    <p>Follow these steps to add a custom bus mod to the game.</p>
+                    <p>Follow these steps to import and use custom bus mods in the game.</p>
                     <ol>
                         <li>
-                            <strong>Open the Customization Menu</strong>
-                            <p>Launch the game and go to Customization.</p>
-                            <img src="Images/mod_step1.jpg" alt="Open the Customization Menu">
+                            <strong>Open the Customize Menu</strong>
+                            <ul>
+                                <li>Launch the game and go to <strong>Customize</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/wiki_customize.jpg" alt="Open Customize from the main menu">
+                            <ul>
+                                <li>Select <strong>Mod Manager</strong> from the menu.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step1_manager.jpg" alt="Select Mod Manager from the menu">
                         </li>
                         <li>
                             <strong>Select the Category</strong>
-                            <p>To add a mod for your own vehicle, select <strong>Player</strong>.</p>
-                            <img src="Images/mod_step2_player.jpg" alt="Select Player for vehicle mod">
-                            <p>To add a mod for traffic vehicles, select <strong>Traffic</strong>.</p>
-                            <img src="Images/mod_step2_traffic.jpg" alt="Select Traffic for traffic mod">
+                            <ul>
+                                <li>Select <strong>Player</strong> to add a mod for your own vehicle.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step2_player.jpg" alt="Select Player category">
+                            <ul>
+                                <li>Select <strong>Traffic</strong> to add a mod for AI traffic vehicles.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step2_traffic.jpg" alt="Select Traffic category">
                         </li>
                         <li>
-                            <strong>Add the Mod</strong>
-                            <p>Click <strong>Add New Mod</strong>.</p>
-                            <img src="Images/mod_step3_add.jpg" alt="Click Add New Mod button">
-                            <p>Select the mod file you want to import.</p>
-                            <img src="Images/mod_step3_select.jpg" alt="Select the mod file to import">
-                            <p>Once the import is complete, close the Customization menu.</p>
+                            <strong>Import the Mod</strong>
+                            <ul>
+                                <li>Click <strong>Add New Mod</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step3_add.jpg" alt="Click Add New Mod button">
+                            <ul>
+                                <li>Select the mod file (<code>.zip</code> or <code>.bsk</code>) you want to import.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step3_select.jpg" alt="Select the mod ZIP file to import">
+                            <ul>
+                                <li>Wait for the import process to complete.</li>
+                                <li>For a <strong>Player</strong> mod, tap <strong>Go to Garage</strong>. For a <strong>Traffic</strong> mod, just close the Customize menu.</li>
+                            </ul>
                         </li>
                         <li>
-                            <strong>For Player Vehicles</strong>
-                            <p>Go to the <strong>Garage</strong>.</p>
-                            <img src="Images/mod_step4_garage.jpg" alt="Go to the Garage">
-                            <p>Tap <strong>Next</strong> until you find your imported vehicle.</p>
-                            <img src="Images/mod_step4_next.jpg" alt="Tap Next arrow button to find imported vehicle">
-                            <p>Click the <strong>Rent</strong> button (located below the vehicle) to use it.</p>
-                            <img src="Images/mod_step4_rent.jpg" alt="Click Rent button below the vehicle to use it">
+                            <strong>Using Player Vehicle Mods</strong>
+                            <ul>
+                                <li>Tap <strong>Go to Garage</strong> in the Mod Manager, or open the <strong>Garage</strong> from the main menu.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step4_garage.jpg" alt="Tap Go to Garage in the Mod Manager">
+                            <ul>
+                                <li>Tap <strong>Next</strong> until you find your imported vehicle.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step4_next.jpg" alt="Tap Next arrow button to find imported vehicle">
+                            <ul>
+                                <li>Click the <strong>Rent this</strong> button below the vehicle to use it. Mods are always rented with in-game cash, and you keep one until you switch to another vehicle.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/mod_v2_step4_rent.jpg" alt="Click Rent button below the vehicle to use it">
                         </li>
                         <li>
-                            <strong>For Traffic Vehicles</strong>
-                            <p>No additional steps are required. After importing the mod through the Traffic category, it will automatically appear as an AI traffic vehicle in-game.</p>
+                            <strong>Using Traffic Vehicle Mods</strong>
+                            <ul>
+                                <li>No additional steps are required.</li>
+                                <li>Once the mod is imported under the <strong>Traffic</strong> category, the vehicle will automatically appear as an AI traffic vehicle in-game.</li>
+                            </ul>
                         </li>
                     </ol>
-                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom mod has now been successfully added. Enjoy your drive! 🚍</p>
+                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom bus mod has been successfully imported and is ready to use. Enjoy your drive! 🚍</p>
+                    <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 20px;"><strong>Important:</strong> If the mod comes as a <code>.zip</code> file (with a key file), always import the original ZIP file directly without extracting it. A <code>.bsk</code> file also works directly if the mod needs no key.</p>
                 `
             },
             "add-horn": {
-                title: "How to Add a Horn",
+                title: "How to Add a Custom Horn",
                 category: "tutorials",
                 content: `
                     <p>Follow these steps to import and use a custom horn in the game.</p>
                     <ol>
                         <li>
-                            <strong>Open the Customization Menu</strong>
-                            <p>Launch the game and go to Customization.</p>
-                            <img src="Images/horn_step1.jpg" alt="Open the Customization Menu">
+                            <strong>Open the Garage</strong>
+                            <p>Launch the game and go to the <strong>Garage</strong>.</p>
+                            <img loading="lazy" src="Images/wiki_garage.jpg" alt="Open the Garage">
                         </li>
                         <li>
-                            <strong>Select the Horn Section</strong>
-                            <p>In the Horn section, select <strong>Player</strong>.</p>
-                            <img src="Images/horn_step2_player.jpg" alt="Select Player in the Horn section">
-                        </li>
-                        <li>
-                            <strong>Choose Your Vehicle</strong>
-                            <p>Select the vehicle you want to add the horn to.</p>
-                            <img src="Images/horn_step3_vehicle.jpg" alt="Select vehicle for the horn">
+                            <strong>Select Your Vehicle</strong>
+                            <ul>
+                                <li>Choose the vehicle to which you want to add a custom horn.</li>
+                                <li>Select the <strong>Horn</strong> option. It only shows on vehicles that support a custom horn.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/horn_v2_step2_horn_tab.jpg" alt="Select the Horn option in Garage">
                         </li>
                         <li>
                             <strong>Import the Horn</strong>
-                            <p>Click <strong>Import</strong>.<br/>
-                            Only <strong>MP3</strong> files are supported.</p>
-                            <img src="Images/horn_step4_import.jpg" alt="Click Import button">
-                            <p>Select the horn file you want to use.</p>
-                            <img src="Images/horn_step4_select.jpg" alt="Select horn audio file from audio picker">
-                            <p>Once the import is complete, close the Customization menu.</p>
+                            <ul>
+                                <li>Click <strong>Import Horn</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/horn_v2_step3_import.jpg" alt="Click Import Horn button">
+                            <ul>
+                                <li>Select the horn file you want to import (only <strong>MP3</strong> files are supported).</li>
+                            </ul>
+                            <img loading="lazy" src="Images/horn_v2_step3_select.jpg" alt="Select the horn file to import">
+                            <ul>
+                                <li>Wait for the import process to complete.</li>
+                            </ul>
                         </li>
                         <li>
-                            <strong>Use the Horn</strong>
-                            <p>Start the game and drive the selected vehicle.</p>
-                            <p>Press the <strong>Horn</strong> button to use your newly imported horn.<br/>
-                            Press the <strong>Centre of Steering wheel</strong> to use default horn.</p>
-                            <img src="Images/horn_step5_use.jpg" alt="Press horn button in-game steering wheel or HUD">
+                            <strong>Use Your Custom Horn</strong>
+                            <ul>
+                                <li>Once imported, enter the game with your selected vehicle.</li>
+                                <li>Press the <strong>Horn</strong> button as usual to play your newly imported horn.</li>
+                                <li>With the steering wheel controls, the <strong>centre of the steering wheel</strong> still plays the bus's own second horn, if it has one.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/horn_v2_step4_use.jpg" alt="Press the Horn button in-game">
                         </li>
                     </ol>
                     <p style="margin-top: 25px;"><strong>Done!</strong> Your custom horn has been successfully imported and is ready to use. 🔊</p>
                 `
             },
             "add-music": {
-                title: "How to Add Music",
+                title: "How to Add Custom Music",
                 category: "tutorials",
                 content: `
-                    <p>Follow these steps to import and play custom music in the game.</p>
+                    <p>Follow these steps to import and play your own music in the game.</p>
                     <ol>
                         <li>
-                            <strong>Open the Customization Menu</strong>
-                            <p>Launch the game and go to Customization.</p>
-                            <img src="Images/music_step1.jpg" alt="Open the Customization Menu">
+                            <strong>Open the Customize Menu</strong>
+                            <p>Launch the game and go to <strong>Customize</strong>.</p>
+                            <img loading="lazy" src="Images/wiki_customize.jpg" alt="Open Customize from the main menu">
                         </li>
                         <li>
-                            <strong>Open the Music Section</strong>
-                            <p>Select the <strong>Music</strong> option under Music Player.</p>
-                            <img src="Images/music_step2_option.jpg" alt="Select Music Option under Music Player">
+                            <strong>Open Music Manager</strong>
+                            <p>Select <strong>Music Manager</strong> from the menu.</p>
+                            <img loading="lazy" src="Images/music_v2_step2_manager.jpg" alt="Select Music Manager from the menu">
                         </li>
                         <li>
-                            <strong>Import the Music</strong>
-                            <p>Click <strong>Add Song</strong>.<br/>
-                            Only <strong>MP3</strong> files are supported.</p>
-                            <img src="Images/music_step3_add.jpg" alt="Click Add Song button">
-                            <p>Select the music file you want to import.</p>
-                            <img src="Images/music_step3_select.jpg" alt="Select music file from audio picker">
-                            <p>Wait for the import to finish, then close the menu.</p>
+                            <strong>Import Music</strong>
+                            <ul>
+                                <li>Click <strong>Add Song</strong>.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/music_v2_step3_add.jpg" alt="Click Add Song button">
+                            <ul>
+                                <li>Select the music file you want to import (only <strong>MP3</strong> files are supported).</li>
+                            </ul>
+                            <img loading="lazy" src="Images/music_v2_step3_select.jpg" alt="Select the music file to import">
+                            <ul>
+                                <li>Wait for the import process to complete.</li>
+                            </ul>
                         </li>
                         <li>
-                            <strong>Play the Music</strong>
-                            <p>Start the game.</p>
-                            <p>Open the in-game Music Player.</p>
-                            <img src="Images/music_step4_play.jpg" alt="Open in-game Music Player dropdown menu">
-                            <p>Select your imported song and press Play.</p>
+                            <strong>Play Your Music</strong>
+                            <ul>
+                                <li>Start the game.</li>
+                                <li>Open the in-game <strong>Music Player</strong>: tap the small ♪ tab at the top of the screen.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/music_v2_step4_player.jpg" alt="Open the in-game Music Player">
+                            <ul>
+                                <li>Press the <strong>Play</strong> button.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/music_v2_step4_play.jpg" alt="Press Play button in Music Player">
                         </li>
                     </ol>
                     <p style="margin-top: 25px;"><strong>Done!</strong> Your custom music has been successfully imported and is ready to play. 🎵</p>
@@ -892,56 +1035,73 @@
                 title: "How to Add an INSD Nameboard",
                 category: "tutorials",
                 content: `
-                    <p>Follow these steps to add a custom INSD nameboard to your bus.</p>
+                    <p>Follow these steps to import and enable a custom INSD nameboard on supported buses.</p>
                     <ol>
                         <li>
-                            <strong>Open the Customization Menu</strong>
-                            <p>Launch the game and go to Customization.</p>
-                            <img src="Images/nameboard_step1.jpg" alt="Open the Customization Menu">
+                            <strong>Open the Garage</strong>
+                            <p>Launch the game and go to the <strong>Garage</strong>.</p>
+                            <img loading="lazy" src="Images/wiki_garage.jpg" alt="Open the Garage">
                         </li>
                         <li>
-                            <strong>Open the INSD Section</strong>
-                            <p>Select <strong>Player</strong> under the Skin section.</p>
-                            <img src="Images/nameboard_step2_player.jpg" alt="Select Player under Skin section">
-                            <p>Choose the bus you want to add the INSD nameboard to.</p>
-                            <img src="Images/nameboard_step2_bus.jpg" alt="Select the bus for the INSD nameboard">
-                            <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 10px 14px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 12px;"><strong>Note:</strong> INSD nameboards are currently supported only on <strong>BSK3</strong>.</p>
+                            <strong>Select a Supported Vehicle</strong>
+                            <ul>
+                                <li>Choose a bus that supports INSD nameboards.</li>
+                                <li>Select the <strong>Video</strong> option. It only shows on buses with a video screen.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/nameboard_v2_step2_video.jpg" alt="Select the Video option in Garage">
                         </li>
                         <li>
-                            <strong>Import the INSD</strong>
-                            <p>Click <strong>Add Skin</strong>.</p>
-                            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); padding: 15px; border-radius: 10px; margin-top: 15px;">
-                                <strong style="color: var(--primary-yellow); text-transform: uppercase; font-size: 11pt;">📋 File Requirements</strong>
-                                <p style="margin-top: 8px; margin-bottom: 0;">Before importing, make sure your file meets these requirements:</p>
-                                <ul style="margin-top: 8px; margin-bottom: 0;">
+                            <strong>Check Your Video File</strong>
+                            <p>Make sure your video meets the following requirements:</p>
+                            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); padding: 15px; border-radius: 10px; margin-top: 10px; margin-bottom: 15px;">
+                                <ul style="margin: 0; padding-left: 20px;">
                                     <li><strong>File format:</strong> MP4</li>
-                                    <li><strong>File name:</strong> <code>insd.mp4</code></li>
-                                    <li><strong>Resolution:</strong> 1080 × 288</li>
+                                    <li><strong>File name:</strong> Any name is accepted. The game automatically renames the file.</li>
+                                    <li><strong>Shape:</strong> Varies depending on the bus or mod. BSK3 uses a wide video, for example 1024 × 274.</li>
+                                    <li><strong>Size:</strong> Up to 1024 pixels on the longest side, at 30 fps. Larger videos use a lot of memory and can make the game lag.</li>
                                 </ul>
                             </div>
-                            <img src="Images/nameboard_step3_add.jpg" alt="Click Add Skin button">
-                            <p>Select the video file you want to use.</p>
-                            <img src="Images/nameboard_step3_select.jpg" alt="Select insd.mp4 video file from file picker">
                         </li>
                         <li>
-                            <strong>Enable the Nameboard</strong>
-                            <p>After the import is complete, close the Customization menu.</p>
-                            <p>Start the game.</p>
-                            <p>Open the <strong>3-dot</strong> menu in the upper right.</p>
-                            <p>Enable the <strong>2nd Animation</strong> (button marked 2).</p>
-                            <p>Turn on the <strong>1st Light</strong> (button marked 1).</p>
-                            <img src="Images/nameboard_step4_enable.jpg" alt="Open 3-dot menu, enable 2nd Animation and 1st Light">
+                            <strong>Import the Video</strong>
+                            <ul>
+                                <li>Click <strong>Import Video</strong> under the screen you want to change. Some buses have more than one screen.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/nameboard_v2_step3_import.jpg" alt="Click Import Video button">
+                            <ul>
+                                <li>Select the MP4 video file you want to use.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/nameboard_v2_step3_select.jpg" alt="Select INSD.MP4 video file">
+                            <ul>
+                                <li>Wait for the import process to complete.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Enable the INSD Nameboard</strong>
+                            <ul>
+                                <li><strong>BSK3:</strong> start the game, open the <strong>3-dot</strong> menu at the top right, then turn on <strong>animation 2</strong> and <strong>light 1</strong>.</li>
+                                <li><strong>Mods:</strong> the steps depend on the mod and vehicle.</li>
+                            </ul>
                         </li>
                     </ol>
-                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom INSD nameboard is now active and will display on your bus. ✨</p>
+                    <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); padding: 18px 20px; border-radius: 12px; margin: 25px 0;">
+                        <strong style="color: var(--primary-yellow); text-transform: uppercase; font-size: 11pt;">Supported Mods</strong>
+                        <p style="margin-top: 8px; margin-bottom: 8px;">Currently supported on:</p>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li><strong>BSK3</strong></li>
+                            <li><strong>Zed Pack</strong> by Dude Mods and AKBDA</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 25px;"><strong>Done!</strong> Your custom INSD nameboard has been successfully imported and is ready to use!</p>
+                    <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 20px;"><strong>Note:</strong> INSD nameboard support, activation steps, and resolution requirements may vary depending on the vehicle and mod.</p>
                 `
             },
             "fix-no-key-file": {
                 title: "No Key File Found",
                 category: "tutorials",
                 content: `
-                    <p>If you see the <strong>"No Key File Found"</strong> error, it means the mod ZIP file has been extracted.</p>
-                    <p>If the ZIP contains both a <strong>.bsk</strong> file and <strong>key.txt</strong>, do NOT extract it. Import the ZIP file directly.. The game only supports importing the original ZIP file.</p>
+                    <p>If you see the <strong>"No Key File Found"</strong> error, it means a keyed mod ZIP file was extracted (or its <code>.bsk</code> file was imported without the key).</p>
+                    <p>If the ZIP contains both a <strong>.bsk</strong> file and <strong>key.txt</strong>, do NOT extract it—import the original <code>.zip</code> file directly. A standalone <code>.bsk</code> file only works if the mod needs no key.</p>
                     <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); padding: 20px; border-radius: 12px; margin: 25px 0;">
                         <h3 style="margin-top: 0; font-size: 14pt; color: var(--primary-yellow); border-bottom: none; padding-bottom: 0;">🛠️ How to Fix</h3>
                         <ol style="margin-bottom: 0; margin-top: 12px;">
@@ -950,49 +1110,61 @@
                             <li>Open the game and import the ZIP file directly using the <strong>Add New Mod</strong> option.</li>
                         </ol>
                     </div>
-                    <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 20px;"><strong>Important:</strong> Always import the original ZIP file. Extracting it will cause the "No Key File Found" error.</p>
+                    <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 20px;"><strong>Important:</strong> For mods that require a key, always import the original <code>.zip</code> file without extracting it—extracting it will cause the "No Key File Found" error. A <code>.bsk</code> file works directly only when the mod needs no key.</p>
                 `
             },
             "fix-wrong-key-file": {
-                title: "Fixing the \"Wrong Key File\" Issue",
+                title: "How to Fix the \"Wrong Key File\" Issue",
                 category: "tutorials",
                 content: `
-                    <p>If you encounter a <strong>"Wrong Key File"</strong> error while downloading or importing a mod, follow these steps to fix it.</p>
+                    <p>If you encounter a <strong>"Wrong Key File"</strong> error while downloading or importing a mod, follow these steps to resolve it.</p>
                     <ol>
                         <li>
-                            <strong>Copy Your GUID or UID</strong>
-                            <p>Open the game and go to <strong>Settings</strong>.</p>
-                            <img src="Images/wrongkey_step1_settings.jpg" alt="Open Settings in Main Menu">
-                            <p>Locate your GUID and UID. Tap the Copy icon next to GUID, or copy your UID manually.</p>
-                            <img src="Images/wrongkey_step1_copy.jpg" alt="Copy GUID or UID from Settings screen">
-                            <div style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 15px;">
-                                <strong>Note:</strong>
-                                <ul style="margin-top: 6px; margin-bottom: 0; padding-left: 20px;">
-                                    <li><strong>GUID:</strong> Includes a Copy icon next to it, but changes every time you reinstall the game.</li>
-                                    <li><strong>UID:</strong> Must be copied manually and is permanent.</li>
-                                </ul>
-                            </div>
+                            <strong>Open Game Settings</strong>
+                            <ul>
+                                <li>Launch the game.</li>
+                                <li>Tap the <strong>Settings</strong> icon at the bottom right of the main menu.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/wrongkey_v2_step1_settings.jpg" alt="Tap Settings icon in game">
+                            <ul>
+                                <li>At the bottom of Settings, tap the copy icon next to any one of these IDs:
+                                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                                        <li><strong>Unique ID</strong></li>
+                                        <li><strong>Google Play Name</strong></li>
+                                        <li><strong>Unity Player ID</strong></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <img loading="lazy" src="Images/wrongkey_v2_step1_copy.jpg" alt="Copy Unique ID, Google Play Name, or Unity Player ID from Settings">
+                            <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 15px;"><strong>Note:</strong> The <strong>Unique ID</strong> changes when you reinstall the game, so mods made for the old one stop working. The other two only show when you are signed in.</p>
                         </li>
                         <li>
                             <strong>Open the BSK Companion App</strong>
-                            <p>Launch the BSK Companion app.</p>
-                            <p>Tap the <strong>Profile</strong> icon in the top right corner.</p>
-                            <img src="Images/wrongkey_step2_companion.jpg" alt="Tap Profile icon in BSK Companion app">
+                            <ul>
+                                <li>Launch the <strong>BSK Companion</strong> app.</li>
+                                <li>Tap the <strong>Profile</strong> icon.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/wrongkey_v2_step2_companion.jpg" alt="Tap Profile icon in BSK Companion app">
                         </li>
                         <li>
-                            <strong>Update Your Key</strong>
-                            <p>Paste or manually enter your GUID or UID.</p>
-                            <p>Tap <strong>Save</strong>.</p>
-                            <img src="Images/wrongkey_step3_save.jpg" alt="Enter BSK User ID and tap Save">
+                            <strong>Update Your ID</strong>
+                            <ul>
+                                <li>Enter or paste the copied ID into the <strong>User ID / GUID</strong> field.</li>
+                                <li>Tap <strong>Save</strong> to update your ID.</li>
+                            </ul>
+                            <img loading="lazy" src="Images/wrongkey_v2_step3_save.jpg" alt="Enter ID and tap Save in BSK Companion app">
                         </li>
                         <li>
                             <strong>Download the Mod Again</strong>
-                            <p>Return to the BSK Companion app.</p>
-                            <p>Download the mod again.</p>
-                            <p>Import it into the game.</p>
+                            <ul>
+                                <li>Return to the BSK Companion app.</li>
+                                <li>Download the mod again.</li>
+                                <li>Import the downloaded mod into the game.</li>
+                            </ul>
                         </li>
                     </ol>
-                    <p style="margin-top: 25px;"><strong>Done!</strong> The "Wrong Key File" issue should now be resolved, and you should be able to use the downloaded mod without any problems. 🎉</p>
+                    <p style="margin-top: 25px;"><strong>Done!</strong> Your ID has been updated. You should now be able to download and use the mod without encountering the <strong>"Wrong Key File"</strong> error.</p>
+                    <p style="background: rgba(234, 97, 19, 0.15); border-left: 3px solid var(--primary-orange); padding: 12px 16px; border-radius: 6px; font-size: 10.5pt; color: white; margin-top: 20px;"><strong>Important:</strong> Make sure you copy the correct ID from the game and save it in your BSK Companion app before downloading the mod again.</p>
                 `
             }
         };
@@ -1043,6 +1215,12 @@
         function backToMenu() {
             const container = document.getElementById('wiki-container');
             container.classList.remove('article-active');
+            document.querySelectorAll('#wiki-links-list li').forEach(li => {
+                li.classList.remove('active-link');
+            });
+            if (window.location.hash) {
+                history.replaceState(null, null, window.location.pathname + window.location.search);
+            }
         }
 
         // Real-time sidebar search
@@ -1066,8 +1244,6 @@
             const hash = window.location.hash.substring(1);
             if (hash && articles[hash]) {
                 loadArticle(hash);
-            } else {
-                loadArticle('add-skin');
             }
         });
 
@@ -1076,6 +1252,8 @@
             const hash = window.location.hash.substring(1);
             if (hash && articles[hash]) {
                 loadArticle(hash);
+            } else {
+                backToMenu();
             }
         });
     </script>
